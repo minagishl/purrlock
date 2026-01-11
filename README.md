@@ -21,12 +21,14 @@ A browser extension that blocks distracting sites and replaces them with random 
 ### Setup
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/minagishl/purrlock.git
 cd purrlock
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
@@ -36,6 +38,7 @@ npm install
 ### Build
 
 #### Development Build
+
 ```bash
 npm run dev
 ```
@@ -43,6 +46,7 @@ npm run dev
 This will watch for changes and rebuild automatically.
 
 #### Production Build
+
 ```bash
 npm run build
 ```
