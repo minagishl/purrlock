@@ -1,4 +1,4 @@
-const TENOR_API_KEY = 'AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ';
+const TENOR_API_KEY = 'LIVDSRZULELA';
 const TENOR_API_URL = 'https://tenor.googleapis.com/v2/search';
 const CACHE_KEY = 'cachedCatGifs';
 const CACHE_SIZE = 10;
