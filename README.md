@@ -15,7 +15,7 @@ A browser extension that blocks distracting sites and replaces them with random 
 ### Prerequisites
 
 - Node.js (v18 or higher)
-- npm or yarn
+- pnpm
 - Chrome browser
 
 ### Setup
@@ -30,17 +30,15 @@ cd purrlock
 2. Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
-
-3. Add extension icons to the `public/icons/` directory (see `public/icons/README.md`)
 
 ### Build
 
 #### Development Build
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 This will watch for changes and rebuild automatically.
@@ -48,7 +46,7 @@ This will watch for changes and rebuild automatically.
 #### Production Build
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 The built extension will be in the `dist/` directory.
@@ -63,16 +61,29 @@ The built extension will be in the `dist/` directory.
 ### Type Checking
 
 ```bash
-npm run type-check
+pnpm run type-check
+```
+
+### Code Formatting and Linting
+
+```bash
+# Format code with Prettier
+pnpm run format
+
+# Check code formatting
+pnpm run format:check
+
+# Lint code with ESLint
+pnpm run lint
+
+# Lint and auto-fix issues
+pnpm run lint:fix
 ```
 
 ## Project Structure
 
 ```
 purrlock/
-├── public/
-│   ├── icons/              # Extension icons
-│   └── manifest.json       # Chrome extension manifest
 ├── src/
 │   ├── background/
 │   │   └── service-worker.ts
@@ -90,10 +101,10 @@ purrlock/
 │   │   └── content-script.tsx
 │   ├── popup/              # Extension popup
 │   │   ├── AddSiteForm.tsx
+│   │   ├── index.tsx
 │   │   ├── Popup.tsx
-│   │   ├── SiteList.tsx
 │   │   ├── popup.html
-│   │   └── popup.tsx
+│   │   └── SiteList.tsx
 │   ├── services/           # Core services
 │   │   ├── storage-service.ts
 │   │   └── tenor-api.ts
@@ -104,9 +115,14 @@ purrlock/
 │   │   ├── challenge.ts
 │   │   ├── messages.ts
 │   │   └── unlock-session.ts
-│   └── utils/
-│       ├── time-utils.ts
-│       └── url-matcher.ts
+│   ├── utils/
+│   │   ├── time-utils.ts
+│   │   └── url-matcher.ts
+│   └── manifest.ts         # Extension manifest
+├── .editorconfig
+├── .prettierignore
+├── .prettierrc
+├── eslint.config.js
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
