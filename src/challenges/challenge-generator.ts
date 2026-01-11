@@ -69,7 +69,7 @@ async function getUsedChallengeIds(): Promise<number[]> {
 	try {
 		const result = await chrome.storage.local.get(USED_CHALLENGES_KEY);
 		return result[USED_CHALLENGES_KEY] || [];
-	} catch (error) {
+	} catch {
 		return [];
 	}
 }

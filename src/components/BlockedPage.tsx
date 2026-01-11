@@ -25,11 +25,11 @@ export default function BlockedPage({ siteId }: BlockedPageProps) {
 
 			if (response.url) {
 				setGifUrl(response.url);
-			} else if (response.error) {
-				setError(response.error);
-			}
-		} catch (err) {
-			setError('Failed to load cat meme');
+		} else if (response.error) {
+			setError(response.error);
+		}
+	} catch {
+		setError('Failed to load cat meme');
 		} finally {
 			setLoading(false);
 		}
